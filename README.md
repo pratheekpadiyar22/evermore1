@@ -78,17 +78,6 @@ New accounts receive clearly marked sample content (entries, photographs, writin
 - Upload flow for photos and video.
 
 
-### Life Timeline
-
-- Everything arranged by year and month: entries, milestones and unattached photographs.
-- Filters for entries, milestones and photographs; year jump; search.
-- Links into **The Day I Lived**.
-
-### Collections
-
-- Albums with a cover, description and chosen memories.
-- Add/remove media, edit details, delete; linked days appear beneath the album.
-- Share a collection as a private, read-only snapshot link.
 
 ### Letters to Future
 
