@@ -232,12 +232,7 @@ The palette, dark theme, grain texture, prose styling, print styles and reduced-
 
 ## Accessibility & behaviour notes
 
-- Keyboard focus styles, semantic landmarks and labelled icon buttons.
-- Modals close on Escape and backdrop click; body scroll is locked while open.
-- Motion is subtle and disabled under `prefers-reduced-motion`.
-- Empty states explain what a section is for instead of showing a blank page.
-- Loading, saving, success and error states are visible (autosave indicator, toasts, disabled buttons, confirmations).
-- All destructive actions require confirmation.
+
 
 ---
 
