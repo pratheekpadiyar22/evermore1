@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # evermore.
 
 > A home for everything you've ever been.
@@ -252,3 +253,6 @@ The palette, dark theme, grain texture, prose styling, print styles and reduced-
 ---
 
 evermore. — a home for everything you've ever been.
+=======
+# evermore
+>>>>>>> 504994751992868506d890658a8e0838fff0979a
