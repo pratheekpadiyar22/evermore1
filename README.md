@@ -2,6 +2,24 @@
 
 > A home for everything you've ever been.
 
+Evermore is a private life-journaling web application: a place for daily pages, photographs, voices, poems, letters to the future, collections and quiet reflections. It is designed as a home, not a social network — there is no feed, no liking, no following and no public profile.
+
+The interface is built with Next.js, React, Tailwind CSS, Tiptap and Motion. By default the app is **local-first**: accounts, entries, media and every other record live in the browser in IndexedDB, so it is fully usable without any backend credentials. A Supabase schema is included for a multi-device deployment.
+
+---
+
+## Running the app
+
+Requirements: Node.js 20+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>.
+
+Production build:
 
 ```bash
 npm run build
@@ -83,7 +101,64 @@ New accounts receive clearly marked sample content (entries, photographs, writin
 - "Ready to open", "Still sealed" and "Read & kept" sections.
 - Opening marks `readAt`; letters can be re-read or deleted.
 
+### Reflections
 
+- Permission is **off until explicitly allowed**.
+- On-device reflection engine: monthly summary, year in review, recurring themes, a personal reflection, life chapters, "On this day".
+- Every reflection cites the entries it drew from; entries are never modified.
+- Search across the archive in natural language ("Nonna", "the lake", "last summer", "2025").
+- Saved reflections can be re-read or deleted.
+- If `OPENAI_API_KEY` is set, `/api/reflect` can produce the prose with a strict system prompt: only authorised material, no invented memories, quote with dates, no diagnosis, no edits to originals. Without a key the app quietly falls back to the on-device engine.
+
+### The Day I Lived
+
+- An immersive scrapbook reconstruction of any date (`/app/day/YYYY-MM-DD`).
+- Layered hero photographs, chronological moments, all block types, people and places named that day, a "what this day held" summary and previous/next-day navigation.
+- Print stylesheet for a paper keepsake.
+- Share the day as a self-contained private link, with or without photographs.
+
+### Settings & privacy
+
+- Name, email, account age.
+- Light/dark appearance.
+- Reflection access toggle and share default.
+- Sample-content removal.
+- Full JSON export (entries, media as data URLs, collections, writings, letters, reflections).
+- Local storage usage estimate.
+- Sign out and complete account deletion.
+
+---
+
+## Privacy model
+
+- **Private by default.** Nothing is published; there is no feed, follower count or engagement metric.
+- **Local accounts.** Passwords are salted and hashed with PBKDF2 in the browser and never leave the device. Sessions are stored in `localStorage`.
+- **Local data.** The database is the IndexedDB store `evermore-db`. Media uploaded from the device is stored as a Blob in the same browser.
+- **Sharing is deliberate.** A shared page is a read-only snapshot encoded inside the link (`/shared#…`); it is not stored on a server and cannot be browsed to by others. Removing the original later does not recall a copy already sent.
+- **Reflections are gated.** The reflection engine only reads entries when the account setting allows it, and every result lists its sources.
+- **Export and deletion** are always available in Settings.
+
+### Honest limits of the local-first build
+
+- Data is tied to the browser profile that created it. Clearing site data removes it.
+- There is no cross-device sync, password reset or server-side backup without Supabase.
+- Large media may exceed the browser's storage quota. The Settings page shows an estimate.
+- Share links are self-contained. Very large days are trimmed to keep URLs practical, and photographs stored only on the author's device are embedded only when small enough.
+- The app never sends content to a third party unless an `OPENAI_API_KEY` is configured **and** the user asks for an AI reflection.
+
+---
+
+## Moving to Supabase
+
+1. Create a Supabase project.
+2. Apply [`supabase/schema.sql`](supabase/schema.sql) in the SQL editor. It creates `profiles`, `entries`, `media`, `collections`, `writings`, `letters`, `reflections`, `share_links` and `invitations`, enables row-level security on all of them, creates the private `evermore-media` bucket and its owner-only storage policies, and adds an `updated_at` trigger.
+3. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and, optionally, `OPENAI_API_KEY`.
+4. Replace the local repository calls in `lib/auth.ts` and `lib/store.tsx` with the Supabase client equivalents. The entity shapes in `lib/types.ts` map one-to-one onto the SQL columns (`blocks`/`sources` are `jsonb`, arrays stay arrays).
+5. Media: upload to `evermore-media/<user-id>/<media-id>` and store the path in `media.storage_path`. Read it back with short-lived signed URLs; the bucket is private.
+6. Sharing: either keep the current self-contained links or write snapshots to `share_links` and read them through `read_shared_page(token)`.
+7. Invitations: `invitations` intentionally supports only `reader`/`contributor` roles with an explicit scope, never followers.
+
+Row-level security means the anon key is safe in the browser: every policy is scoped to `auth.uid()`.
 
 ---
 
@@ -154,9 +229,14 @@ The palette, dark theme, grain texture, prose styling, print styles and reduced-
 
 ---
 
+## Accessibility & behaviour notes
 
-
-
+- Keyboard focus styles, semantic landmarks and labelled icon buttons.
+- Modals close on Escape and backdrop click; body scroll is locked while open.
+- Motion is subtle and disabled under `prefers-reduced-motion`.
+- Empty states explain what a section is for instead of showing a blank page.
+- Loading, saving, success and error states are visible (autosave indicator, toasts, disabled buttons, confirmations).
+- All destructive actions require confirmation.
 
 ---
 
