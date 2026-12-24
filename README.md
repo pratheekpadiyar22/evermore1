@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # evermore.
 
 > A home for everything you've ever been.
@@ -78,11 +77,6 @@ New accounts receive clearly marked sample content (entries, photographs, writin
 - Detail view with caption/date/tag editing, download, delete, "Add to a collection" and "Found on these pages".
 - Upload flow for photos and video.
 
-### My Writings
-
-- Library of poems, stories, essays, reflections and other pieces.
-- Kind filters, search, word counts, draft state.
-- A distraction-free reading view and an autosaving editor at `/app/writings/[id]`.
 
 ### Life Timeline
 
@@ -253,6 +247,3 @@ The palette, dark theme, grain texture, prose styling, print styles and reduced-
 ---
 
 evermore. — a home for everything you've ever been.
-=======
-# evermore
->>>>>>> 504994751992868506d890658a8e0838fff0979a
