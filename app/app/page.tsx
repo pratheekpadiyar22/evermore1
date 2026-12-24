@@ -22,7 +22,7 @@ import { stripHtml } from "@/lib/upload";
 import type { Entry } from "@/lib/types";
 
 const prompts = [
-  "What did today sound like?",
+  "What did yesterdaysound like?",
   "Write about a small thing you noticed and nearly walked past.",
   "What is one thing you want to remember about this week?",
   "Describe the room you're in without naming it.",
